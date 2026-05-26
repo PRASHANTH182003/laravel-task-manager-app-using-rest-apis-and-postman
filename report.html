@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laravel Task Manager App – Project Report</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      color: #000;
+      background: #fff;
+      line-height: 1.8;
+    }
+
+    /* ── Page layout ── */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 25mm 25mm 20mm 30mm;
+      page-break-after: always;
+    }
+
+    @page {
+      size: A4;
+      margin: 25mm 25mm 20mm 30mm;
+    }
+
+    @media print {
+      .page { margin: 0; padding: 0; width: 100%; }
+    }
+
+
+    /* ── Typography ── */
+    h1.main-title {
+      font-size: 20pt;
+      font-weight: bold;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6pt;
+    }
+
+    h2.section-heading {
+      font-size: 16pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 24pt;
+      margin-bottom: 10pt;
+      border-bottom: 2px solid #000;
+      padding-bottom: 4pt;
+    }
+
+    h3.sub-heading {
+      font-size: 14pt;
+      font-weight: bold;
+      margin-top: 16pt;
+      margin-bottom: 8pt;
+    }
+
+    p {
+      font-size: 12pt;
+      margin-bottom: 10pt;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin-left: 24pt;
+      margin-bottom: 10pt;
+    }
+
+    li {
+      font-size: 12pt;
+      margin-bottom: 5pt;
+      text-align: justify;
+    }
+
+
+    /* ── Code blocks ── */
+    pre {
+      background: #f4f4f4;
+      border-left: 4px solid #333;
+      padding: 10pt 14pt;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 9.5pt;
+      line-height: 1.5;
+      margin-bottom: 12pt;
+      white-space: pre-wrap;
+      word-break: break-word;
+      page-break-inside: avoid;
+    }
+
+    code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 10pt;
+      background: #f0f0f0;
+      padding: 0 3pt;
+    }
+
+    /* ── Tables ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14pt;
+      font-size: 11pt;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: #222;
+      color: #fff;
+      padding: 7pt 10pt;
+      text-align: left;
+      font-size: 11pt;
+    }
+
+    td {
+      border: 1px solid #aaa;
+      padding: 6pt 10pt;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td { background: #f9f9f9; }
+
+    /* ── Screenshot placeholder ── */
+    .screenshot-box {
+      border: 2px dashed #555;
+      border-radius: 4px;
+      padding: 18pt 10pt;
+      text-align: center;
+      background: #fafafa;
+      margin-bottom: 14pt;
+      page-break-inside: avoid;
+    }
+
+    .screenshot-box p {
+      color: #444;
+      font-style: italic;
+      margin: 0;
+      font-size: 11pt;
+    }
+
+    .screenshot-box .label {
+      font-weight: bold;
+      font-size: 12pt;
+      color: #222;
+      display: block;
+      margin-bottom: 4pt;
+    }
+
+
+    /* ── Cover page ── */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 250mm;
+    }
+
+    .cover .institute {
+      font-size: 15pt;
+      font-weight: bold;
+      margin-bottom: 6pt;
+    }
+
+    .cover .dept {
+      font-size: 13pt;
+      margin-bottom: 30pt;
+    }
+
+    .cover .project-label {
+      font-size: 13pt;
+      margin-bottom: 8pt;
+    }
+
+    .cover .project-title {
+      font-size: 18pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 30pt;
+      line-height: 1.4;
+    }
+
+    .cover .submitted-by {
+      font-size: 12pt;
+      margin-bottom: 6pt;
+    }
+
+    .cover .divider {
+      width: 80%;
+      border: none;
+      border-top: 2px solid #000;
+      margin: 16pt auto;
+    }
+
+    .cover .academic-year {
+      font-size: 12pt;
+      margin-top: 20pt;
+    }
+
+    /* ── Page number ── */
+    .page-num {
+      text-align: center;
+      font-size: 10pt;
+      margin-top: 20pt;
+      color: #555;
+    }
+
+    /* ── TOC ── */
+    .toc-entry {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted #aaa;
+      padding: 4pt 0;
+      font-size: 12pt;
+    }
+
+    .toc-entry.sub { padding-left: 20pt; font-size: 11.5pt; }
+
+    /* ── Highlight box ── */
+    .info-box {
+      background: #eef4ff;
+      border-left: 4px solid #2255aa;
+      padding: 10pt 14pt;
+      margin-bottom: 12pt;
+      font-size: 11.5pt;
+    }
+
+  </style>
+</head>
+<body>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 1 — COVER PAGE
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="cover">
+    <p class="institute">Department of Computer Science &amp; Engineering</p>
+    <p class="dept">School of Engineering and Technology</p>
+    <hr class="divider"/>
+
+    <p class="project-label">Project Report on</p>
+    <p class="project-title">
+      Laravel Task Manager Application<br/>
+      Using REST APIs and Postman
+    </p>
+
+    <hr class="divider"/>
+
+    <p class="submitted-by"><strong>Submitted by:</strong></p>
+    <p class="submitted-by">Prashanth (Roll No: 182003)</p>
+
+    <br/>
+    <p class="submitted-by"><strong>Under the Guidance of:</strong></p>
+    <p class="submitted-by">Prof. [Faculty Name]</p>
+    <p class="submitted-by">Department of Computer Science</p>
+
+    <br/>
+    <p class="academic-year"><strong>Academic Year: 2024–2025</strong></p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 2 — TABLE OF CONTENTS
+════════════════════════════════════════════ -->
+<div class="page">
+  <h2 class="section-heading">Table of Contents</h2>
+
+  <div class="toc-entry"><span>1. Abstract</span><span>3</span></div>
+  <div class="toc-entry"><span>2. Objective</span><span>4</span></div>
+  <div class="toc-entry"><span>3. Introduction</span><span>5</span></div>
+  <div class="toc-entry sub"><span>3.1 Background</span><span>5</span></div>
+  <div class="toc-entry sub"><span>3.2 Problem Statement</span><span>5</span></div>
+  <div class="toc-entry sub"><span>3.3 Scope of the Project</span><span>6</span></div>
+  <div class="toc-entry sub"><span>3.4 Technology Stack</span><span>6</span></div>
+  <div class="toc-entry"><span>4. Methodology</span><span>7</span></div>
+  <div class="toc-entry sub"><span>4.1 System Architecture</span><span>7</span></div>
+  <div class="toc-entry sub"><span>4.2 Database Design</span><span>8</span></div>
+  <div class="toc-entry sub"><span>4.3 REST API Design</span><span>9</span></div>
+  <div class="toc-entry sub"><span>4.4 Authentication with Laravel Passport</span><span>10</span></div>
+  <div class="toc-entry sub"><span>4.5 AJAX Integration</span><span>11</span></div>
+  <div class="toc-entry sub"><span>4.6 Email Reminders with Mailtrap</span><span>12</span></div>
+  <div class="toc-entry sub"><span>4.7 Bootstrap UI Integration</span><span>13</span></div>
+  <div class="toc-entry"><span>5. Source Code</span><span>14</span></div>
+  <div class="toc-entry sub"><span>5.1 Project Structure</span><span>14</span></div>
+  <div class="toc-entry sub"><span>5.2 Routes &amp; Controllers</span><span>14</span></div>
+  <div class="toc-entry sub"><span>5.3 Models &amp; Migrations</span><span>16</span></div>
+  <div class="toc-entry sub"><span>5.4 Frontend (Blade + AJAX)</span><span>17</span></div>
+  <div class="toc-entry sub"><span>5.5 Mail Notification</span><span>18</span></div>
+  <div class="toc-entry"><span>6. Results and Output</span><span>19</span></div>
+  <div class="toc-entry"><span>7. Conclusion</span><span>22</span></div>
+  <div class="toc-entry"><span>8. References</span><span>23</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 3 — ABSTRACT
+════════════════════════════════════════════ -->
+<div class="page">
+  <h2 class="section-heading">1. Abstract</h2>
+
+  <p>
+    In today's fast-paced digital environment, managing tasks efficiently has become a critical
+    requirement for both individuals and organizations. Traditional paper-based or spreadsheet-driven
+    task tracking systems are inadequate for handling the growing complexity of modern project workflows.
+    This project presents the design and development of a <strong>Task Manager Application</strong>
+    built using the <strong>Laravel PHP Framework</strong>, powered by RESTful APIs and tested
+    comprehensively through <strong>Postman</strong>.
+  </p>
+
+  <p>
+    The application provides users with an intuitive web interface built on the <strong>Bootstrap 5 UI
+    Library</strong>, enabling responsive and mobile-friendly interactions. All communication between
+    the frontend and the backend is handled asynchronously through <strong>AJAX</strong>, ensuring
+    a seamless single-page-like user experience without full page reloads.
+  </p>
+
+  <p>
+    Security and access control are managed using <strong>Laravel Passport</strong>, which implements
+    the OAuth 2.0 protocol to issue access tokens for authenticated API requests. This guarantees that
+    only authorized users can create, update, view, or delete their respective tasks. The system also
+    integrates <strong>Mailtrap</strong> as a safe email-testing environment to send task deadline
+    reminders and notification emails without affecting real inboxes during development.
+  </p>
+
+  <p>
+    The project demonstrates end-to-end REST API development in Laravel — from route definitions and
+    controller logic to Eloquent ORM-based data persistence, form validation, and JSON response
+    formatting. API endpoints were thoroughly tested using Postman collections, covering standard CRUD
+    operations as well as authentication workflows including token generation and revocation.
+  </p>
+
+  <p>
+    The outcome is a robust, scalable, and fully functional task management platform that highlights
+    best practices in modern PHP web development, RESTful service design, token-based authentication,
+    and cloud-ready email integration.
+  </p>
+
+  <p><strong>Keywords:</strong> Laravel, REST API, Postman, Bootstrap, AJAX, Laravel Passport,
+  OAuth 2.0, Mailtrap, Task Management, PHP, Eloquent ORM, JWT, Email Notification.</p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 4 — OBJECTIVE
+════════════════════════════════════════════ -->
+<div class="page">
+  <h2 class="section-heading">2. Objective</h2>
+
+  <p>
+    The primary objective of this project is to build a fully functional, production-grade
+    Task Manager web application using the Laravel framework, following RESTful API principles
+    and incorporating modern web development tools and best practices. The specific objectives
+    are as follows:
+  </p>
+
+  <h3 class="sub-heading">2.1 Primary Objectives</h3>
+  <ul>
+    <li>
+      To design and implement a <strong>RESTful API</strong> using Laravel that supports all
+      standard CRUD (Create, Read, Update, Delete) operations on tasks and user accounts.
+    </li>
+    <li>
+      To integrate <strong>Laravel Passport</strong> for secure OAuth 2.0-based token authentication,
+      ensuring that API endpoints are protected and accessible only to authenticated users.
+    </li>
+    <li>
+      To build a <strong>responsive Bootstrap 5 frontend</strong> that communicates with the
+      backend exclusively through <strong>AJAX calls</strong>, providing a fluid and dynamic
+      user experience.
+    </li>
+    <li>
+      To configure and utilize <strong>Mailtrap</strong> for sending automated email reminders
+      and notifications related to task deadlines and status updates.
+    </li>
+    <li>
+      To <strong>test and document all API endpoints</strong> using Postman, creating organized
+      collections with environment variables, pre-request scripts, and test assertions.
+    </li>
+  </ul>
+
+  <h3 class="sub-heading">2.2 Secondary Objectives</h3>
+  <ul>
+    <li>
+      To implement proper <strong>form validation</strong> both on the client side (JavaScript)
+      and server side (Laravel Validation Rules) to ensure data integrity.
+    </li>
+    <li>
+      To apply <strong>role-based access control</strong> so that users can only manage their
+      own tasks and cannot access or modify data belonging to other users.
+    </li>
+    <li>
+      To structure the project following the <strong>MVC (Model-View-Controller)</strong>
+      architectural pattern, ensuring clean separation of concerns and maintainability.
+    </li>
+    <li>
+      To demonstrate how <strong>Eloquent ORM</strong> can be used for elegant and efficient
+      database interactions without writing raw SQL queries.
+    </li>
+    <li>
+      To create a project that can serve as a <strong>learning reference</strong> for understanding
+      REST API development, token-based authentication, and asynchronous web interactions in PHP.
+    </li>
+  </ul>
+
+  <h3 class="sub-heading">2.3 Learning Outcomes</h3>
+  <p>
+    Upon completion of this project, the developer is expected to gain hands-on experience in
+    building RESTful services with Laravel, configuring OAuth 2.0 authentication via Passport,
+    writing asynchronous JavaScript with the Fetch API and jQuery AJAX, setting up transactional
+    email services, and performing professional API testing with Postman.
+  </p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 5-6 — INTRODUCTION
+════════════════════════════════════════════ -->
+<div class="page">
+  <h2 class="section-heading">3. Introduction</h2>
+
+  <h3 class="sub-heading">3.1 Background</h3>
+  <p>
+    The digital transformation of workplaces has generated a strong demand for lightweight,
+    web-based productivity tools. Task management applications have emerged as a vital category
+    of such tools, helping individuals and teams organize their work, set priorities, track
+    progress, and meet deadlines. From simple to-do lists to enterprise-grade project management
+    platforms, the underlying need remains the same — a reliable system to capture, organize,
+    and remind people of their responsibilities.
+  </p>
+  <p>
+    PHP remains one of the most widely used server-side scripting languages in the world, powering
+    over 77% of all websites with a known server-side language (W3Techs, 2024). Laravel, built on
+    top of PHP, has emerged as the most popular PHP framework due to its elegant syntax, robust
+    feature set, and thriving ecosystem. Its built-in support for RESTful routing, Eloquent ORM,
+    Artisan CLI, middleware, and service containers makes it a natural choice for building modern
+    web applications and APIs.
+  </p>
+
+  <h3 class="sub-heading">3.2 Problem Statement</h3>
+  <p>
+    Many existing task management solutions are either too complex for individual use or lack
+    proper API-driven architecture that allows third-party integration. Furthermore, applications
+    that do expose APIs often handle authentication insecurely, relying on simple session-based
+    mechanisms that are unsuitable for token-based API consumption. Additionally, most educational
+    projects do not demonstrate the full stack — from database design and API development to
+    frontend integration and email notification.
+  </p>
+  <p>
+    This project addresses these gaps by building a complete, self-contained task management
+    system that demonstrates the entire lifecycle: user registration and login (secured by OAuth
+    2.0 via Passport), task CRUD via REST API, dynamic UI updates via AJAX, and automated email
+    reminders via Mailtrap — all in a single, well-structured Laravel application.
+  </p>
+
+  <h3 class="sub-heading">3.3 Scope of the Project</h3>
+  <ul>
+    <li>User registration and login with email verification support.</li>
+    <li>OAuth 2.0 token issuance and revocation via Laravel Passport.</li>
+    <li>Create, read, update, and delete tasks with title, description, priority, status, and due date.</li>
+    <li>Filter and sort tasks by status (pending, in-progress, completed) and due date.</li>
+    <li>Asynchronous frontend interactions using jQuery AJAX.</li>
+    <li>Responsive Bootstrap 5 UI with modals for task creation and editing.</li>
+    <li>Automated email reminders sent via Mailtrap SMTP integration.</li>
+    <li>API testing and documentation using Postman collections.</li>
+  </ul>
+
+  <h3 class="sub-heading">3.4 Technology Stack</h3>
+  <table>
+    <tr>
+      <th>Layer</th><th>Technology</th><th>Version / Notes</th>
+    </tr>
+    <tr><td>Backend Framework</td><td>Laravel</td><td>v10.x (PHP 8.2)</td></tr>
+    <tr><td>Authentication</td><td>Laravel Passport</td><td>OAuth 2.0 / Personal Access Tokens</td></tr>
+    <tr><td>Database</td><td>MySQL</td><td>8.0 via Eloquent ORM</td></tr>
+    <tr><td>Frontend UI</td><td>Bootstrap</td><td>v5.3 + Blade Templates</td></tr>
+    <tr><td>Async Requests</td><td>jQuery AJAX / Fetch API</td><td>ES6+</td></tr>
+    <tr><td>Email Service</td><td>Mailtrap</td><td>SMTP sandbox testing</td></tr>
+    <tr><td>API Testing</td><td>Postman</td><td>v10.x Collections</td></tr>
+    <tr><td>Dependency Mgr</td><td>Composer</td><td>v2.x</td></tr>
+    <tr><td>Version Control</td><td>Git / GitHub</td><td>—</td></tr>
+  </table>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 7 — METHODOLOGY: ARCHITECTURE
+════════════════════════════════════════════ -->
+<div class="page">
+  <h2 class="section-heading">4. Methodology</h2>
+
+  <h3 class="sub-heading">4.1 System Architecture</h3>
+  <p>
+    The application follows a layered <strong>MVC (Model-View-Controller)</strong> architecture
+    augmented with a dedicated <strong>API layer</strong>. The frontend communicates with the
+    backend exclusively through JSON-based REST API endpoints, making it possible to later
+    replace the Blade/AJAX frontend with a React, Vue, or mobile client without any backend changes.
+  </p>
+
+  <div class="info-box">
+    <strong>Architecture Flow:</strong><br/>
+    Browser (Bootstrap + AJAX) → HTTP Request with Bearer Token
+    → Laravel Router → Middleware (Auth:api) → Controller
+    → Eloquent Model → MySQL Database → JSON Response → Browser DOM Update
+  </div>
+
+  <p>The system is divided into the following major components:</p>
+  <ul>
+    <li>
+      <strong>Authentication Module:</strong> Handles user registration, login, logout, and
+      token management using Laravel Passport. Every API request carries a Bearer token in the
+      Authorization header.
+    </li>
+    <li>
+      <strong>Task Module:</strong> Encapsulates all task-related business logic including
+      creation, listing (with filters), updates, soft deletion, and status transitions.
+    </li>
+    <li>
+      <strong>Notification Module:</strong> A scheduled Laravel command (Console Kernel) queries
+      tasks whose due dates are approaching and dispatches reminder emails via the Mail facade
+      to Mailtrap's SMTP sandbox.
+    </li>
+    <li>
+      <strong>API Response Layer:</strong> A consistent JSON response structure is maintained
+      across all endpoints using a base ApiController that standardizes success and error payloads.
+    </li>
+  </ul>
+
+  <h3 class="sub-heading">4.2 Development Methodology</h3>
+  <p>
+    The project was developed using an <strong>iterative and incremental</strong> approach,
+    broadly following the phases described below:
+  </p>
+  <ol>
+    <li><strong>Phase 1 – Planning:</strong> Requirements gathering, entity-relationship modeling, API contract definition.</li>
+    <li><strong>Phase 2 – Setup:</strong> Laravel project scaffold, Passport installation, database configuration.</li>
+    <li><strong>Phase 3 – Backend:</strong> Migrations, Models, API Routes, Controllers, Validation, and Middleware.</li>
+    <li><strong>Phase 4 – Frontend:</strong> Blade layouts, Bootstrap components, jQuery AJAX integration.</li>
+    <li><strong>Phase 5 – Email:</strong> Mailtrap SMTP config, Mail classes, scheduled reminders.</li>
+    <li><strong>Phase 6 – Testing:</strong> Postman collection creation, endpoint testing, edge-case validation.</li>
+    <li><strong>Phase 7 – Documentation:</strong> Code comments, README, and this project report.</li>
+  </ol>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 8 — DATABASE DESIGN
+════════════════════════════════════════════ -->
+<div class="page">
+  <h3 class="sub-heading">4.3 Database Design</h3>
+  <p>
+    The application uses a <strong>MySQL</strong> relational database. The schema is defined
+    through Laravel <strong>Migrations</strong> and relationships are expressed using
+    <strong>Eloquent ORM</strong>. The core tables are described below:
+  </p>
+
+  <h3 class="sub-heading">Table: users</h3>
+  <table>
+    <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+    <tr><td>id</td><td>BIGINT (PK, Auto)</td><td>Primary key</td></tr>
+    <tr><td>name</td><td>VARCHAR(255)</td><td>Full name of the user</td></tr>
+    <tr><td>email</td><td>VARCHAR(255), UNIQUE</td><td>Email address (login identifier)</td></tr>
+    <tr><td>password</td><td>VARCHAR(255)</td><td>Bcrypt-hashed password</td></tr>
+    <tr><td>email_verified_at</td><td>TIMESTAMP, NULLABLE</td><td>Email verification timestamp</td></tr>
+    <tr><td>remember_token</td><td>VARCHAR(100)</td><td>Token for "remember me" sessions</td></tr>
+    <tr><td>created_at / updated_at</td><td>TIMESTAMP</td><td>Eloquent timestamps</td></tr>
+  </table>
+
+  <h3 class="sub-heading">Table: tasks</h3>
+  <table>
+    <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+    <tr><td>id</td><td>BIGINT (PK, Auto)</td><td>Primary key</td></tr>
+    <tr><td>user_id</td><td>BIGINT (FK → users.id)</td><td>Owner of the task</td></tr>
+    <tr><td>title</td><td>VARCHAR(255)</td><td>Short task title</td></tr>
+    <tr><td>description</td><td>TEXT, NULLABLE</td><td>Detailed task description</td></tr>
+    <tr><td>status</td><td>ENUM('pending','in-progress','completed')</td><td>Current task status</td></tr>
+    <tr><td>priority</td><td>ENUM('low','medium','high')</td><td>Task priority level</td></tr>
+    <tr><td>due_date</td><td>DATE, NULLABLE</td><td>Task deadline</td></tr>
+    <tr><td>reminder_sent</td><td>BOOLEAN, DEFAULT false</td><td>Flag to avoid duplicate reminders</td></tr>
+    <tr><td>deleted_at</td><td>TIMESTAMP, NULLABLE</td><td>Soft delete timestamp</td></tr>
+    <tr><td>created_at / updated_at</td><td>TIMESTAMP</td><td>Eloquent timestamps</td></tr>
+  </table>
+
+  <h3 class="sub-heading">Table: oauth_access_tokens (Passport)</h3>
+  <p>
+    Laravel Passport automatically creates several tables during installation. The most important
+    is <code>oauth_access_tokens</code>, which stores issued personal access tokens linked to
+    user IDs. These tokens are sent with every API request in the <code>Authorization: Bearer &lt;token&gt;</code>
+    header and validated by the <code>auth:api</code> middleware.
+  </p>
+
+  <h3 class="sub-heading">Entity Relationship</h3>
+  <div class="info-box">
+    <strong>users</strong> (1) ──────────── (many) <strong>tasks</strong><br/>
+    A user can have many tasks. Each task belongs to exactly one user.<br/>
+    Cascade delete is applied — deleting a user removes all their tasks.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 9 — REST API DESIGN
+════════════════════════════════════════════ -->
+<div class="page">
+  <h3 class="sub-heading">4.4 REST API Design</h3>
+  <p>
+    The application exposes a set of well-structured RESTful API endpoints under the
+    <code>/api/v1/</code> prefix. All endpoints return JSON responses and follow HTTP verb
+    semantics (GET, POST, PUT/PATCH, DELETE). The API versioning prefix allows future backward-compatible
+    upgrades without breaking existing clients.
+  </p>
+
+  <h3 class="sub-heading">Authentication Endpoints</h3>
+  <table>
+    <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Required</th></tr>
+    <tr><td>POST</td><td>/api/v1/register</td><td>Register a new user</td><td>No</td></tr>
+    <tr><td>POST</td><td>/api/v1/login</td><td>Login and receive access token</td><td>No</td></tr>
+    <tr><td>POST</td><td>/api/v1/logout</td><td>Revoke the current access token</td><td>Yes</td></tr>
+    <tr><td>GET</td><td>/api/v1/user</td><td>Get authenticated user details</td><td>Yes</td></tr>
+  </table>
+
+  <h3 class="sub-heading">Task Endpoints</h3>
+  <table>
+    <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Required</th></tr>
+    <tr><td>GET</td><td>/api/v1/tasks</td><td>List all tasks for authenticated user</td><td>Yes</td></tr>
+    <tr><td>POST</td><td>/api/v1/tasks</td><td>Create a new task</td><td>Yes</td></tr>
+    <tr><td>GET</td><td>/api/v1/tasks/{id}</td><td>Get a single task by ID</td><td>Yes</td></tr>
+    <tr><td>PUT</td><td>/api/v1/tasks/{id}</td><td>Update an existing task</td><td>Yes</td></tr>
+    <tr><td>PATCH</td><td>/api/v1/tasks/{id}/status</td><td>Update only the task status</td><td>Yes</td></tr>
+    <tr><td>DELETE</td><td>/api/v1/tasks/{id}</td><td>Soft-delete a task</td><td>Yes</td></tr>
+    <tr><td>GET</td><td>/api/v1/tasks?status=pending</td><td>Filter tasks by status</td><td>Yes</td></tr>
+    <tr><td>GET</td><td>/api/v1/tasks?priority=high</td><td>Filter tasks by priority</td><td>Yes</td></tr>
+  </table>
+
+  <h3 class="sub-heading">Standard JSON Response Format</h3>
+  <pre>{
+  "success": true,
+  "message": "Task created successfully.",
+  "data": {
+    "id": 5,
+    "title": "Submit project report",
+    "description": "Final submission by Friday 5pm",
+    "status": "pending",
+    "priority": "high",
+    "due_date": "2025-05-30",
+    "created_at": "2025-05-26T10:30:00.000000Z"
+  }
+}</pre>
+
+  <p>
+    Error responses follow a similar structure with <code>"success": false</code> and an
+    appropriate HTTP status code (400 for validation errors, 401 for unauthorized access,
+    404 for not found, 500 for server errors).
+  </p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 10 — PASSPORT + AJAX
+════════════════════════════════════════════ -->
+<div class="page">
+  <h3 class="sub-heading">4.5 Authentication with Laravel Passport</h3>
+  <p>
+    Laravel Passport provides a full <strong>OAuth 2.0 server implementation</strong> for Laravel
+    applications, making it straightforward to issue, verify, and revoke API tokens. In this
+    project, the <strong>Personal Access Token</strong> grant type is used, which is the most
+    appropriate for first-party clients (our own AJAX frontend).
+  </p>
+
+  <p><strong>Installation steps:</strong></p>
+  <pre>composer require laravel/passport
+php artisan migrate
+php artisan passport:install
+php artisan passport:keys</pre>
+
+  <p>
+    The <code>User</code> model uses the <code>HasApiTokens</code> trait provided by Passport.
+    The <code>AuthServiceProvider</code> registers the Passport routes, and
+    <code>config/auth.php</code> sets the API guard driver to <code>passport</code>.
+  </p>
+
+  <p><strong>Token Flow:</strong></p>
+  <ol>
+    <li>The user submits credentials (email + password) to <code>POST /api/v1/login</code>.</li>
+    <li>The server validates credentials using <code>Auth::attempt()</code>.</li>
+    <li>If valid, a Personal Access Token is created: <code>$user->createToken('auth_token')->accessToken</code>.</li>
+    <li>The token is returned in the JSON response and stored in the browser's <code>localStorage</code>.</li>
+    <li>All subsequent AJAX requests include the header: <code>Authorization: Bearer {token}</code>.</li>
+    <li>On logout, the token is revoked server-side: <code>$user->token()->revoke()</code>.</li>
+  </ol>
+
+  <h3 class="sub-heading">4.6 AJAX Integration</h3>
+  <p>
+    The frontend uses <strong>jQuery's $.ajax()</strong> method to communicate with the backend API.
+    This approach eliminates full page reloads, resulting in a faster and more fluid user experience.
+    A centralized JavaScript module manages the Bearer token and attaches it to every outgoing request.
+  </p>
+  <pre>// Attach token to every AJAX request globally
+$.ajaxSetup({
+  headers: {
+    'Authorization': 'Bearer ' + localStorage.getItem('auth_token'),
+    'Accept': 'application/json',
+    'X-Requested-With': 'XMLHttpRequest'
+  }
+});
+
+// Example: Fetch all tasks
+function loadTasks(filter = '') {
+  $.ajax({
+    url: '/api/v1/tasks' + (filter ? '?status=' + filter : ''),
+    type: 'GET',
+    success: function(response) {
+      renderTaskList(response.data);
+    },
+    error: function(xhr) {
+      if (xhr.status === 401) redirectToLogin();
+    }
+  });
+}</pre>
+
+  <p>
+    Bootstrap modals are used for task creation and editing forms. Upon form submission, the
+    data is serialized and sent as a JSON payload. On success, the task list is refreshed
+    dynamically without a page reload, and a Bootstrap toast notification confirms the action.
+  </p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 11 — MAILTRAP + BOOTSTRAP
+════════════════════════════════════════════ -->
+<div class="page">
+  <h3 class="sub-heading">4.7 Email Reminders with Mailtrap</h3>
+  <p>
+    <strong>Mailtrap</strong> is a fake SMTP server designed for development and staging environments.
+    It captures all outgoing emails in a virtual inbox, allowing developers to inspect email content,
+    headers, and formatting without sending real emails to actual recipients. This makes it ideal for
+    testing notification systems safely.
+  </p>
+
+  <p><strong>Mailtrap Configuration in <code>.env</code>:</strong></p>
+  <pre>MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=your_mailtrap_username
+MAIL_PASSWORD=your_mailtrap_password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS="noreply@taskmanager.app"
+MAIL_FROM_NAME="Task Manager"</pre>
+
+  <p>
+    A Laravel <strong>Mailable class</strong> (<code>TaskReminderMail</code>) is created to
+    build and dispatch reminder emails. A corresponding Blade email template is used to render
+    the HTML email body with task details.
+  </p>
+
+  <p>
+    The reminder logic runs as a <strong>scheduled Laravel console command</strong>
+    (<code>SendTaskReminders</code>) registered in the Console Kernel to run daily. It queries
+    tasks where:
+  </p>
+  <ul>
+    <li>The due date is within the next 24 hours.</li>
+    <li>The task status is not "completed".</li>
+    <li>The <code>reminder_sent</code> flag is false.</li>
+  </ul>
+  <p>For each qualifying task, it dispatches a <code>TaskReminderMail</code> and marks the flag as true.</p>
+
+  <pre>// App\Console\Commands\SendTaskReminders.php
+$tasks = Task::where('due_date', '<=', now()->addDay())
+             ->where('status', '!=', 'completed')
+             ->where('reminder_sent', false)
+             ->with('user')
+             ->get();
+
+foreach ($tasks as $task) {
+    Mail::to($task->user->email)
+        ->send(new TaskReminderMail($task));
+    $task->update(['reminder_sent' => true]);
+}</pre>
+
+  <h3 class="sub-heading">4.8 Bootstrap UI Integration</h3>
+  <p>
+    The entire frontend is built using <strong>Bootstrap 5.3</strong> CDN, delivered through
+    Laravel Blade templates. The main layout file (<code>layouts/app.blade.php</code>) includes
+    the Bootstrap CSS and JS bundles, along with jQuery. All pages extend this base layout.
+  </p>
+  <p>Key Bootstrap components used include:</p>
+  <ul>
+    <li><strong>Navbar:</strong> Responsive top navigation with user avatar and logout button.</li>
+    <li><strong>Cards:</strong> Each task is displayed as a Bootstrap card with colored priority badges.</li>
+    <li><strong>Modals:</strong> Create and edit task forms are presented in Bootstrap modals, triggered by AJAX.</li>
+    <li><strong>Badges:</strong> Color-coded status (yellow = pending, blue = in-progress, green = completed).</li>
+    <li><strong>Toast Notifications:</strong> Non-blocking success/error notifications displayed at top-right.</li>
+    <li><strong>Form Components:</strong> Input groups, select dropdowns, and date pickers for task forms.</li>
+    <li><strong>Table:</strong> Paginated task list view with sort headers.</li>
+  </ul>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 12 — SOURCE CODE: ROUTES + CONTROLLERS
+════════════════════════════════════════════ -->
+<div class="page">
+  <h2 class="section-heading">5. Source Code</h2>
+
+  <h3 class="sub-heading">5.1 Project Directory Structure</h3>
+  <pre>laravel-task-manager/
+├── app/
+│   ├── Console/
+│   │   ├── Commands/
+│   │   │   └── SendTaskReminders.php
+│   │   └── Kernel.php
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Api/
+│   │   │   │   ├── AuthController.php
+│   │   │   │   └── TaskController.php
+│   │   │   └── HomeController.php
+│   │   └── Middleware/
+│   ├── Mail/
+│   │   └── TaskReminderMail.php
+│   └── Models/
+│       ├── Task.php
+│       └── User.php
+├── database/
+│   └── migrations/
+│       ├── create_users_table.php
+│       └── create_tasks_table.php
+├── resources/
+│   └── views/
+│       ├── layouts/app.blade.php
+│       ├── auth/
+│       │   ├── login.blade.php
+│       │   └── register.blade.php
+│       ├── tasks/
+│       │   └── index.blade.php
+│       └── emails/
+│           └── task-reminder.blade.php
+├── routes/
+│   ├── api.php
+│   └── web.php
+└── public/
+    └── js/
+        └── tasks.js</pre>
+
+  <h3 class="sub-heading">5.2 API Routes (routes/api.php)</h3>
+  <pre>&lt;?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\TaskController;
+
+// Public routes
+Route::prefix('v1')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login',    [AuthController::class, 'login']);
+});
+
+// Protected routes
+Route::prefix('v1')->middleware('auth:api')->group(function () {
+    Route::post('/logout',   [AuthController::class, 'logout']);
+    Route::get('/user',      [AuthController::class, 'user']);
+
+    Route::apiResource('tasks', TaskController::class);
+    Route::patch('tasks/{task}/status', [TaskController::class, 'updateStatus']);
+});</pre>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 13 — AUTH CONTROLLER
+════════════════════════════════════════════ -->
+<div class="page">
+  <h3 class="sub-heading">5.3 AuthController (app/Http/Controllers/Api/AuthController.php)</h3>
+  <pre>&lt;?php
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+
+class AuthController extends Controller
+{
+    public function register(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'name'     => 'required|string|max:255',
+            'email'    => 'required|email|unique:users,email',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation errors.',
+                'errors'  => $validator->errors(),
+            ], 422);
+        }
+
+        $user = User::create([
+            'name'     => $request->name,
+            'email'    => $request->email,
+            'password' => Hash::make($request->password),
+        ]);
+
+        $token = $user->createToken('auth_token')->accessToken;
+
+        return response()->json([
+            'success' => true,
+            'message' => 'User registered successfully.',
+            'token'   => $token,
+            'user'    => $user,
+        ], 201);
+    }
+
+    public function login(Request $request)
+    {
+        if (!Auth::attempt($request->only('email', 'password'))) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid credentials. Please try again.',
+            ], 401);
+        }
+
+        $user  = Auth::user();
+        $token = $user->createToken('auth_token')->accessToken;
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Login successful.',
+            'token'   => $token,
+            'user'    => $user,
+        ]);
+    }
+
+    public function logout(Request $request)
+    {
+        $request->user()->token()->revoke();
+        return response()->json(['success' => true, 'message' => 'Logged out successfully.']);
+    }
+
+    public function user(Request $request)
+    {
+        return response()->json(['success' => true, 'data' => $request->user()]);
+    }
+}</pre>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 14 — TASK CONTROLLER
+════════════════════════════════════════════ -->
+<div class="page">
+  <h3 class="sub-heading">5.4 TaskController (app/Http/Controllers/Api/TaskController.php)</h3>
+  <pre>&lt;?php
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Task;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
+class TaskController extends Controller
+{
+    public function index(Request $request)
+    {
+        $query = $request->user()->tasks()->latest();
+
+        if ($request->has('status'))
+            $query->where('status', $request->status);
+        if ($request->has('priority'))
+            $query->where('priority', $request->priority);
+
+        return response()->json([
+            'success' => true,
+            'data'    => $query->paginate(10),
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'title'       => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'priority'    => 'required|in:low,medium,high',
+            'due_date'    => 'nullable|date|after_or_equal:today',
+        ]);
+
+        if ($validator->fails())
+            return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
+
+        $task = $request->user()->tasks()->create($request->only(
+            'title', 'description', 'priority', 'due_date'
+        ));
+
+        return response()->json(['success' => true, 'message' => 'Task created.', 'data' => $task], 201);
+    }
+
+    public function show(Request $request, Task $task)
+    {
+        $this->authorize('view', $task);
+        return response()->json(['success' => true, 'data' => $task]);
+    }
+
+    public function update(Request $request, Task $task)
+    {
+        $this->authorize('update', $task);
+
+        $validator = Validator::make($request->all(), [
+            'title'       => 'sometimes|required|string|max:255',
+            'description' => 'nullable|string',
+            'status'      => 'sometimes|in:pending,in-progress,completed',
+            'priority'    => 'sometimes|in:low,medium,high',
+            'due_date'    => 'nullable|date',
+        ]);
+
+        if ($validator->fails())
+            return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
+
+        $task->update($request->only('title','description','status','priority','due_date'));
+
+        return response()->json(['success' => true, 'message' => 'Task updated.', 'data' => $task]);
+    }
+
+    public function destroy(Request $request, Task $task)
+    {
+        $this->authorize('delete', $task);
+        $task->delete();
+        return response()->json(['success' => true, 'message' => 'Task deleted.']);
+    }
+
+    public function updateStatus(Request $request, Task $task)
+    {
+        $this->authorize('update', $task);
+        $request->validate(['status' => 'required|in:pending,in-progress,completed']);
+        $task->update(['status' => $request->status]);
+        return response()->json(['success' => true, 'message' => 'Status updated.', 'data' => $task]);
+    }
+}</pre>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 15 — MODELS & MIGRATIONS
+════════════════════════════════════════════ -->
+<div class="page">
+  <h3 class="sub-heading">5.5 Task Model (app/Models/Task.php)</h3>
+  <pre>&lt;?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Task extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $fillable = [
+        'user_id', 'title', 'description',
+        'status', 'priority', 'due_date', 'reminder_sent',
+    ];
+
+    protected $casts = [
+        'due_date'      => 'date',
+        'reminder_sent' => 'boolean',
+    ];
+
+    // Default values
+    protected $attributes = [
+        'status'        => 'pending',
+        'priority'      => 'medium',
+        'reminder_sent' => false,
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    // Scope for upcoming tasks
+    public function scopeUpcoming($query)
+    {
+        return $query->where('due_date', '<=', now()->addDay())
+                     ->where('status', '!=', 'completed')
+                     ->where('reminder_sent', false);
+    }
+}</pre>
+
+  <h3 class="sub-heading">5.6 Tasks Migration</h3>
+  <pre>&lt;?php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('tasks', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('title');
+            $table->text('description')->nullable();
+            $table->enum('status', ['pending', 'in-progress', 'completed'])
+                  ->default('pending');
+            $table->enum('priority', ['low', 'medium', 'high'])
+                  ->default('medium');
+            $table->date('due_date')->nullable();
+            $table->boolean('reminder_sent')->default(false);
+            $table->softDeletes();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('tasks');
+    }
+};</pre>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 16 — BLADE FRONTEND + AJAX
+════════════════════════════════════════════ -->
+<div class="page">
+  <h3 class="sub-heading">5.7 Frontend Blade View (resources/views/tasks/index.blade.php)</h3>
+  <pre>@extends('layouts.app')
+@section('content')
+&lt;div class="container mt-4"&gt;
+  &lt;div class="d-flex justify-content-between align-items-center mb-3"&gt;
+    &lt;h4&gt;My Tasks&lt;/h4&gt;
+    &lt;button class="btn btn-primary" data-bs-toggle="modal"
+            data-bs-target="#createTaskModal"&gt;
+      + New Task
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Filter Tabs --&gt;
+  &lt;ul class="nav nav-tabs mb-3" id="taskTabs"&gt;
+    &lt;li class="nav-item"&gt;
+      &lt;a class="nav-link active" href="#" onclick="loadTasks('')"&gt;All&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class="nav-item"&gt;
+      &lt;a class="nav-link" href="#" onclick="loadTasks('pending')"&gt;Pending&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class="nav-item"&gt;
+      &lt;a class="nav-link" href="#" onclick="loadTasks('in-progress')"&gt;In Progress&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class="nav-item"&gt;
+      &lt;a class="nav-link" href="#" onclick="loadTasks('completed')"&gt;Completed&lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;!-- Task list rendered by JS --&gt;
+  &lt;div id="task-container" class="row"&gt;&lt;/div&gt;
+&lt;/div&gt;
+@endsection</pre>
+
+  <h3 class="sub-heading">5.8 JavaScript AJAX Module (public/js/tasks.js)</h3>
+  <pre>document.addEventListener('DOMContentLoaded', () => loadTasks(''));
+
+function loadTasks(filter) {
+  const url = '/api/v1/tasks' + (filter ? '?status=' + filter : '');
+  $.ajax({
+    url: url, type: 'GET',
+    success: function(res) {
+      const container = $('#task-container');
+      container.empty();
+      if (!res.data.data.length) {
+        container.html('&lt;p class="text-muted"&gt;No tasks found.&lt;/p&gt;');
+        return;
+      }
+      res.data.data.forEach(task => {
+        const badge = { pending:'warning', 'in-progress':'primary', completed:'success' };
+        container.append(`
+          &lt;div class="col-md-4 mb-3"&gt;
+            &lt;div class="card shadow-sm"&gt;
+              &lt;div class="card-body"&gt;
+                &lt;h5 class="card-title"&gt;${task.title}&lt;/h5&gt;
+                &lt;p class="card-text text-muted small"&gt;${task.description || ''}&lt;/p&gt;
+                &lt;span class="badge bg-${badge[task.status]}"&gt;${task.status}&lt;/span&gt;
+                &lt;span class="badge bg-secondary ms-1"&gt;${task.priority}&lt;/span&gt;
+                ${task.due_date ? '&lt;div class="mt-1 small text-danger"&gt;Due: '+task.due_date+'&lt;/div&gt;' : ''}
+                &lt;div class="mt-2"&gt;
+                  &lt;button class="btn btn-sm btn-outline-primary" onclick="editTask(${task.id})"&gt;Edit&lt;/button&gt;
+                  &lt;button class="btn btn-sm btn-outline-danger ms-1" onclick="deleteTask(${task.id})"&gt;Delete&lt;/button&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;`);
+      });
+    }
+  });
+}
+
+function deleteTask(id) {
+  if (!confirm('Delete this task?')) return;
+  $.ajax({ url: '/api/v1/tasks/' + id, type: 'DELETE',
+    success: () => { showToast('Task deleted.', 'success'); loadTasks(''); }
+  });
+}</pre>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 17 — MAIL CLASS + REMINDER COMMAND
+════════════════════════════════════════════ -->
+<div class="page">
+  <h3 class="sub-heading">5.9 TaskReminderMail (app/Mail/TaskReminderMail.php)</h3>
+  <pre>&lt;?php
+namespace App\Mail;
+
+use App\Models\Task;
+use Illuminate\Bus\Queueable;
+use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Queue\SerializesModels;
+
+class TaskReminderMail extends Mailable
+{
+    use Queueable, SerializesModels;
+
+    public function __construct(public Task $task) {}
+
+    public function envelope(): Envelope
+    {
+        return new Envelope(
+            subject: 'Reminder: Task "' . $this->task->title . '" is due soon!'
+        );
+    }
+
+    public function content(): Content
+    {
+        return new Content(
+            view: 'emails.task-reminder',
+        );
+    }
+}</pre>
+
+  <h3 class="sub-heading">5.10 Email Blade Template (resources/views/emails/task-reminder.blade.php)</h3>
+  <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body style="font-family: Arial, sans-serif; padding: 20px;"&gt;
+  &lt;h2&gt;Task Deadline Reminder&lt;/h2&gt;
+  &lt;p&gt;Hello {{ $task->user->name }},&lt;/p&gt;
+  &lt;p&gt;This is a reminder that your task
+    &lt;strong&gt;"{{ $task->title }}"&lt;/strong&gt;
+    is due on &lt;strong&gt;{{ $task->due_date->format('d M Y') }}&lt;/strong&gt;.
+  &lt;/p&gt;
+  &lt;p&gt;Current Status: &lt;span style="color:#e67e22"&gt;{{ $task->status }}&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;Priority: {{ ucfirst($task->priority) }}&lt;/p&gt;
+  &lt;hr/&gt;
+  &lt;p style="color:#aaa; font-size:12px;"&gt;
+    This is an automated reminder from Task Manager App. Do not reply.
+  &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+  <h3 class="sub-heading">5.11 Scheduled Command (app/Console/Kernel.php)</h3>
+  <pre>protected function schedule(Schedule $schedule): void
+{
+    $schedule->command('tasks:send-reminders')->dailyAt('08:00');
+}
+
+// Command signature: php artisan tasks:send-reminders</pre>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 18-20 — RESULTS AND OUTPUT
+════════════════════════════════════════════ -->
+<div class="page">
+  <h2 class="section-heading">6. Results and Output</h2>
+
+  <p>
+    The application was successfully developed and tested. All REST API endpoints were verified
+    using Postman, and the frontend AJAX interactions were validated through browser-based testing.
+    The following subsections describe the key results observed during testing.
+  </p>
+
+  <h3 class="sub-heading">6.1 User Registration and Login (Postman)</h3>
+  <p>
+    The registration endpoint accepts a JSON body with <code>name</code>, <code>email</code>,
+    <code>password</code>, and <code>password_confirmation</code>. On success, it returns HTTP
+    201 with the newly created user object and a Passport access token. The login endpoint
+    returns HTTP 200 with a fresh access token on successful credential validation.
+  </p>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 1 – Postman: POST /api/v1/register — Successful Registration Response</span>
+    <p>[ Screenshot: Postman showing 201 Created response with access token and user object in JSON format ]</p>
+  </div>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 2 – Postman: POST /api/v1/login — Token Generation</span>
+    <p>[ Screenshot: Postman showing 200 OK response with Bearer token returned after successful login ]</p>
+  </div>
+
+  <h3 class="sub-heading">6.2 Task Creation</h3>
+  <p>
+    Authenticated users can create tasks by sending a POST request to <code>/api/v1/tasks</code>
+    with the required fields. The server validates the input, persists the task, and returns the
+    newly created task in the response. On the UI, the Bootstrap modal closes and the task card
+    appears instantly in the task grid via AJAX DOM update.
+  </p>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 3 – Postman: POST /api/v1/tasks — Create Task Response</span>
+    <p>[ Screenshot: Postman showing 201 Created with task JSON including id, title, priority, due_date fields ]</p>
+  </div>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 4 – Browser: Bootstrap Task Creation Modal</span>
+    <p>[ Screenshot: Browser showing Bootstrap modal form with Title, Description, Priority dropdown, and Due Date fields ]</p>
+  </div>
+</div>
+
+
+<div class="page">
+  <h3 class="sub-heading">6.3 Task Listing and Filtering</h3>
+  <p>
+    The task listing endpoint supports query parameter filtering. When <code>?status=pending</code>
+    is appended, only pending tasks are returned. The frontend tab navigation triggers corresponding
+    AJAX calls to filter the task grid dynamically without page reload. Pagination metadata is
+    included in the response under the <code>links</code> and <code>meta</code> keys.
+  </p>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 5 – Postman: GET /api/v1/tasks — Paginated Task List</span>
+    <p>[ Screenshot: Postman showing 200 OK with array of task objects and pagination meta data ]</p>
+  </div>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 6 – Browser: Task Dashboard with Status Filter Tabs</span>
+    <p>[ Screenshot: Browser showing task cards in a 3-column grid with color-coded status badges and priority labels ]</p>
+  </div>
+
+  <h3 class="sub-heading">6.4 Task Update and Status Change</h3>
+  <p>
+    The edit button on each task card opens a pre-populated Bootstrap modal with the existing
+    task values. On form submission, a PUT request is sent to <code>/api/v1/tasks/{id}</code>.
+    The quick-status endpoint (<code>PATCH /api/v1/tasks/{id}/status</code>) allows inline status
+    updates directly from the task card dropdown without opening the full edit modal.
+  </p>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 7 – Postman: PUT /api/v1/tasks/3 — Task Update Response</span>
+    <p>[ Screenshot: Postman showing updated task JSON with new title and status in the response body ]</p>
+  </div>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 8 – Browser: Edit Task Modal with Pre-Populated Fields</span>
+    <p>[ Screenshot: Bootstrap modal showing edit form pre-filled with current task values ]</p>
+  </div>
+
+  <h3 class="sub-heading">6.5 Task Deletion</h3>
+  <p>
+    The DELETE endpoint performs a soft delete, meaning the task record is flagged with a
+    <code>deleted_at</code> timestamp rather than being permanently removed. This preserves
+    data integrity and allows recovery if needed. A confirmation dialog is shown before deletion.
+  </p>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 9 – Postman: DELETE /api/v1/tasks/2 — Soft Delete Confirmed</span>
+    <p>[ Screenshot: Postman showing 200 OK with "Task deleted." message after DELETE request ]</p>
+  </div>
+</div>
+
+
+<div class="page">
+  <h3 class="sub-heading">6.6 Authentication Error Handling</h3>
+  <p>
+    When an API request is made without a valid token or with an expired token, the server
+    returns a <code>401 Unauthorized</code> response. The frontend JavaScript intercepts this
+    status code and automatically redirects the user to the login page, clearing the stored token
+    from <code>localStorage</code>.
+  </p>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 10 – Postman: 401 Unauthorized — Missing or Invalid Token</span>
+    <p>[ Screenshot: Postman showing 401 response with "Unauthenticated." message when no Bearer token is provided ]</p>
+  </div>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 11 – Postman: 422 Unprocessable Entity — Validation Error</span>
+    <p>[ Screenshot: Postman showing validation errors JSON when required fields are missing in task creation ]</p>
+  </div>
+
+  <h3 class="sub-heading">6.7 Mailtrap Email Reminder</h3>
+  <p>
+    When the scheduled command runs (<code>php artisan tasks:send-reminders</code>), it identifies
+    tasks due within 24 hours and dispatches the <code>TaskReminderMail</code> mailable. The email
+    is captured in the Mailtrap inbox with the correct subject, recipient, and HTML body. The
+    <code>reminder_sent</code> flag is set to true to prevent duplicate emails.
+  </p>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 12 – Mailtrap Inbox: Task Deadline Reminder Email Received</span>
+    <p>[ Screenshot: Mailtrap dashboard showing received email with subject "Reminder: Task is due soon!" and HTML preview ]</p>
+  </div>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 13 – Mailtrap: Email HTML Preview with Task Details</span>
+    <p>[ Screenshot: Mailtrap email body showing task title, due date, status, priority, and footer text ]</p>
+  </div>
+
+  <h3 class="sub-heading">6.8 Postman Collection Overview</h3>
+  <p>
+    A complete Postman collection was created with all API endpoints organized into folders:
+    <em>Auth</em> and <em>Tasks</em>. Environment variables (<code>base_url</code>,
+    <code>auth_token</code>) are used throughout the collection. Post-login test scripts
+    automatically store the token in the environment for use in subsequent requests.
+  </p>
+
+  <div class="screenshot-box">
+    <span class="label">Figure 14 – Postman Collection: All Endpoints Organized in Folders</span>
+    <p>[ Screenshot: Postman left panel showing Auth and Tasks folders with all endpoints listed ]</p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 21 — CONCLUSION
+════════════════════════════════════════════ -->
+<div class="page">
+  <h2 class="section-heading">7. Conclusion</h2>
+
+  <p>
+    This project successfully demonstrates the development of a full-featured <strong>Task Manager
+    Web Application</strong> using the <strong>Laravel PHP Framework</strong>, incorporating all
+    the specified technologies — <strong>Bootstrap 5</strong> for UI, <strong>AJAX</strong> for
+    asynchronous API communication, <strong>Laravel Passport</strong> for OAuth 2.0 authentication,
+    and <strong>Mailtrap</strong> for safe email reminder delivery.
+  </p>
+
+  <p>
+    The application exhibits a clean and maintainable architecture by adhering to the
+    <strong>MVC (Model-View-Controller)</strong> pattern and RESTful API design principles.
+    Every component of the system has been purposefully designed — from the database schema and
+    Eloquent relationships to the Passport token lifecycle and the scheduled email notification system.
+  </p>
+
+  <p>
+    The use of <strong>jQuery AJAX</strong> for all frontend-to-backend communication results in
+    a smooth, reactive user experience. Users can create, edit, delete, and filter tasks without
+    any full page reload, closely resembling the behavior of a modern Single Page Application (SPA)
+    while still leveraging the simplicity and power of Laravel's Blade templating engine.
+  </p>
+
+  <p>
+    <strong>Laravel Passport</strong> proved to be an excellent choice for securing the API.
+    The OAuth 2.0 Personal Access Token flow is straightforward to implement and provides
+    industry-standard security. Token revocation on logout ensures that sessions are properly
+    terminated even if a token leaks, as it will be invalidated server-side.
+  </p>
+
+  <p>
+    The integration with <strong>Mailtrap</strong> highlights how email notifications can be
+    implemented and thoroughly tested in a development environment without any risk of accidentally
+    emailing real users. The Laravel Mail facade and Mailable classes make it trivial to compose,
+    template, and dispatch emails, and swapping Mailtrap for a production SMTP provider requires
+    only a few <code>.env</code> configuration changes.
+  </p>
+
+  <p>
+    <strong>Postman</strong> served as an invaluable tool throughout development, allowing rapid
+    testing of API endpoints, debugging of request/response cycles, and documentation of the
+    API contract. The Postman collection created for this project can be shared with any team
+    member or stakeholder for immediate API exploration.
+  </p>
+
+  <h3 class="sub-heading">7.1 Future Enhancements</h3>
+  <ul>
+    <li>
+      <strong>Real-time Notifications:</strong> Integrate Laravel Echo with Pusher or a WebSocket
+      server to push live task update notifications to all connected clients.
+    </li>
+    <li>
+      <strong>Role-based Access Control:</strong> Add admin roles with the ability to view and
+      manage tasks of all users, using Laravel's Gate and Policy system.
+    </li>
+    <li>
+      <strong>File Attachments:</strong> Allow users to attach files or images to tasks, stored
+      via Laravel's filesystem abstraction (local or AWS S3).
+    </li>
+    <li>
+      <strong>Team / Project Support:</strong> Extend the data model to support teams and projects,
+      enabling collaborative task management across multiple users.
+    </li>
+    <li>
+      <strong>Mobile App:</strong> Build a React Native or Flutter mobile app that consumes the
+      same REST API, since the backend is fully decoupled from the frontend.
+    </li>
+    <li>
+      <strong>Production Email:</strong> Replace Mailtrap with SendGrid, Mailgun, or AWS SES for
+      production-grade email delivery with delivery tracking.
+    </li>
+  </ul>
+
+  <p>
+    In conclusion, this project not only achieves its stated objectives but also serves as a
+    comprehensive practical reference for anyone seeking to build a modern, API-driven web
+    application using the Laravel ecosystem. The technologies and patterns employed here are
+    directly applicable to real-world, production-grade software development.
+  </p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 22 — REFERENCES
+════════════════════════════════════════════ -->
+<div class="page">
+  <h2 class="section-heading">8. References</h2>
+
+  <ol style="line-height:2.2;">
+    <li>
+      Taylor Otwell and Contributors, <em>Laravel Documentation</em>, Version 10.x,
+      Laravel LLC, 2024. Available: https://laravel.com/docs/10.x
+    </li>
+    <li>
+      Laravel, <em>Laravel Passport – API Authentication</em>, Official Documentation, 2024.
+      Available: https://laravel.com/docs/10.x/passport
+    </li>
+    <li>
+      Bootstrap Team, <em>Bootstrap 5 Documentation</em>, v5.3, The Bootstrap Authors, 2024.
+      Available: https://getbootstrap.com/docs/5.3/
+    </li>
+    <li>
+      jQuery Foundation, <em>jQuery API Documentation – $.ajax()</em>, 2024.
+      Available: https://api.jquery.com/jquery.ajax/
+    </li>
+    <li>
+      Mailtrap, <em>Mailtrap Email Sandbox Documentation</em>, Railsware Products, Inc., 2024.
+      Available: https://mailtrap.io/blog/mailtrap-smtp/
+    </li>
+    <li>
+      Postman Inc., <em>Postman Learning Center – API Testing Fundamentals</em>, 2024.
+      Available: https://learning.postman.com/docs/getting-started/introduction/
+    </li>
+    <li>
+      Oracle Corporation, <em>MySQL 8.0 Reference Manual</em>, 2024.
+      Available: https://dev.mysql.com/doc/refman/8.0/en/
+    </li>
+    <li>
+      PHP Group, <em>PHP 8.2 Manual</em>, 2024.
+      Available: https://www.php.net/manual/en/
+    </li>
+    <li>
+      Roy T. Fielding, <em>Architectural Styles and the Design of Network-based Software
+      Architectures</em> (PhD Dissertation, Chapter 5: REST), University of California, Irvine, 2000.
+    </li>
+    <li>
+      Aaron Francis and Matt Stauffer, <em>Laravel: Up and Running</em>, 3rd Edition,
+      O'Reilly Media, 2023. ISBN: 978-1098153267.
+    </li>
+    <li>
+      W3Techs Web Technology Surveys, <em>Usage Statistics of PHP for Websites</em>, April 2024.
+      Available: https://w3techs.com/technologies/details/pl-php
+    </li>
+    <li>
+      IETF RFC 6749, <em>The OAuth 2.0 Authorization Framework</em>, D. Hardt (Ed.), 2012.
+      Available: https://datatracker.ietf.org/doc/html/rfc6749
+    </li>
+    <li>
+      Composer Project, <em>Composer – Dependency Management for PHP</em>, 2024.
+      Available: https://getcomposer.org/doc/
+    </li>
+  </ol>
+
+  <br/><br/>
+  <hr style="border-top: 2px solid #000;"/>
+  <p style="text-align:center; font-size:11pt; color:#555; margin-top:10pt;">
+    — End of Report —
+  </p>
+</div>
+
+</body>
+</html>
